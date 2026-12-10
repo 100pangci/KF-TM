@@ -42,6 +42,10 @@
 
 当前版本：`0.3.3`（见脚本头部 `@version`）。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 许可证
+
+本项目以 [Mozilla Public License 2.0](LICENSE)（SPDX：`MPL-2.0`）授权。
+
 ## 免责声明
 
 本项目仅用于个人浏览器的界面适配，与绯月论坛官方无关。站点内容、账号与数据的权利归站点及相应权利人所有。
