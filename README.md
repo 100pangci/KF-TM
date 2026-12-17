@@ -1,6 +1,14 @@
 # 绯月旧版界面还原（Tampermonkey）
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Userscript / Tampermonkey — The familiar forum layout"></p>
+
+<p align="center"><a href="#guide-1">安装</a> &nbsp; · &nbsp; <a href="#guide-2">覆盖范围</a> &nbsp; · &nbsp; <a href="#guide-4">已知限制</a></p>
+
 在 `https://bbs.99gal.com/` 上停用新版皮肤，并按旧版模板重建页面结构，让改版后的论坛恢复旧版观感；同时保留新站现有的链接、表单字段、提交行为和站内 JS 动作，不伪造请求、不改变写操作语义。
+
+<a name="guide-1"></a>
 
 ## 安装
 
@@ -8,6 +16,8 @@
 2. 打开 Tampermonkey 面板 → 「添加新脚本」，清空模板。
 3. 粘贴 `kf-old-restore.user.js` 的全部内容并保存。
 4. 打开 `https://bbs.99gal.com/`，脚本会自动生效。安装后如仍显示新版，`Ctrl+F5` 强制刷新。
+
+<a name="guide-2"></a>
 
 ## 覆盖范围
 
@@ -24,6 +34,8 @@
 2. **加载旧皮肤**：`ys/style211012_7.css`、`ys/21ui_003.css`；旧模板依赖的内联样式按页补回。
 3. **按页面类型重建旧 DOM**：检测页面特征后，用旧版表格/容器结构重排内容。
 4. **保留原节点**：尽量移动而不是复制原节点，保证链接 `href`、表单 `name`、`onclick`/`onchange`、隐藏域、编辑器 `#textarea`、`#ped_toolbar`、`#menu_face`、`#att_mode` 等继续有效。
+
+<a name="guide-4"></a>
 
 ## 已知限制
 
@@ -49,3 +61,7 @@
 ## 免责声明
 
 本项目仅用于个人浏览器的界面适配，与绯月论坛官方无关。站点内容、账号与数据的权利归站点及相应权利人所有。
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ KF-TM</a></p>
