@@ -14,21 +14,24 @@
 
 1. 浏览器安装 [Tampermonkey](https://www.tampermonkey.net/)（或兼容的用户脚本管理器）。
 2. 打开 Tampermonkey 面板 → 「添加新脚本」，清空模板。
-3. 粘贴 `kf-old-restore.user.js` 的全部内容并保存。
-4. 打开 `https://bbs.99gal.com/`，脚本会自动生效。安装后如仍显示新版，`Ctrl+F5` 强制刷新。
+3. 粘贴 [kf-old-restore.user.js](kf-old-restore.user.js) 的全部内容并保存。
+4. 打开 `https://bbs.99gal.com/`。脚本只匹配 `https://bbs.99gal.com/*`，在 `document-end` 运行。安装前已打开的页面需要刷新。
 
 <a name="guide-2"></a>
 
 ## 覆盖范围
 
 - 首页右栏、板块列表、阅读页楼层、页头与快速回复
-- 个人资料、收藏夹
+- 个人资料展示与修改、收藏夹
 - 短消息：收件箱/发件箱列表、阅读、撰写、消息跟踪、屏蔽列表
 - 银行主页与转账日志
 - 发帖/回复编辑器（含资源区「资源信息」标题辅助）
 - 帮助文档（faq）、登录页、页脚
+- 成长页（`kf_growup.php` 或含 `.gro_divhui` 的页面）使用通用样式和页脚处理
 
 ## 实现方式
+
+脚本先检查路径和页面节点。未识别的页面会直接返回，保留原有皮肤。命中后依次执行以下处理。
 
 1. **停用新版皮肤**：移除 `ys/kfbeautify.css` 及页面内联的新版样式，清除 `.kfw_gotop` 等装饰节点。
 2. **加载旧皮肤**：`ys/style211012_7.css`、`ys/21ui_003.css`；旧模板依赖的内联样式按页补回。
@@ -47,7 +50,8 @@
 ## 开发与验证
 
 - 语法检查：`node --check kf-old-restore.user.js`
-- 页面验证：把脚本内联到页面快照末尾，再用 headless Chrome 执行 `--dump-dom` 或 `--screenshot`，与旧页面快照对照。
+- 页面验证：把脚本内联到页面快照末尾，再用 headless Chrome 执行 `--dump-dom` 或 `--screenshot`，与旧页面快照对照。考虑到站点可能稍后插入装饰节点，脚本会在 1.2 秒后再次执行 `run()`。对比前后两次结果，检查工具栏、楼层和页脚是否重复。
+- 如果只有某类页面保持新版，先在停用脚本的原页面中检查识别节点，例如阅读页的 `.readtext.k_flr`、板块页的 `table.k_thlist` 和发帖页的 `form[name="FORM"] .ped_wrapper`。入口只做一次识别，延迟重排会沿用首次识别结果。
 - 涉及登录的验证请使用自己的账号，并不要让测试快照、Cookie 或凭据进入版本库。
 
 ## 版本
